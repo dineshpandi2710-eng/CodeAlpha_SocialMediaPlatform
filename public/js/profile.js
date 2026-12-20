@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       .map((p) => {
         const inner = p.image
           ? `<img src="${PulseAPI.escapeHtml(p.image)}" alt="${PulseAPI.escapeHtml((p.caption || 'Post').slice(0, 80))}" loading="lazy">`
-          : `<div class="grid-tile-text">${PulseAPI.escapeHtml((p.caption || '').slice(0, 140))}</div>`;
+          : `<div class="grid-tile-text">${PulseAPI.escapeHtml((p.caption || '').length > 110 ? (p.caption || '').slice(0, 110).trim() + '…' : (p.caption || ''))}</div>`;
         return `
           <div class="grid-tile" data-open-post="${p._id}">
             ${inner}

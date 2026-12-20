@@ -79,7 +79,7 @@ html, body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -1615,16 +1615,17 @@ button:disabled {
 .grid-tile-text {
   width: 100%;
   height: 100%;
-  padding: 16px;
+  padding: 20px;
   background: linear-gradient(145deg, rgba(37, 99, 235, 0.22) 0%, rgba(139, 92, 246, 0.22) 100%);
   color: var(--text);
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
+  word-break: break-word;
 }
 
 .grid-tile-overlay {
@@ -1752,15 +1753,17 @@ button:disabled {
 
 .notif-type-icon {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 22px;
-  height: 22px;
+  bottom: -4px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
   border-radius: 99px;
   border: 2px solid var(--surface);
   display: grid;
   place-items: center;
   color: #fff;
+  font-size: 9px;
+  line-height: 1;
 }
 .notif-type-icon.like { background: var(--heart); }
 .notif-type-icon.comment { background: var(--blue); }
