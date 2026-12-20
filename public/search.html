@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Users — PulseLoop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell no-rail">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Search &amp; Discover</h1>
+          <p class="page-subtitle">Find creators by username or name and follow their journey.</p>
+        </div>
+      </div>
+
+      <section class="card search-bar-card">
+        <form id="search-form">
+          <div class="input-icon-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="search-input" class="form-input" placeholder="Search by @username or full name..." autocomplete="off">
+          </div>
+        </form>
+        <div id="search-count-label" style="font-size:13px;color:var(--text-muted);margin-top:10px;"></div>
+      </section>
+
+      <section id="search-results" class="user-list" aria-label="Search results"></section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

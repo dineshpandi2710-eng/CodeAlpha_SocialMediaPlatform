@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Feed — PulseLoop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <!-- Stories / Community Creators Strip -->
+      <section class="card stories-strip" id="stories-strip" aria-label="Community creators"></section>
+
+      <!-- Feed Filter Tabs -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-feed-tab="all" role="tab">✨ Explore All</button>
+        <button type="button" class="tab-btn" data-feed-tab="following" role="tab">👥 Following</button>
+      </div>
+
+      <!-- Quick Post Composer -->
+      <section class="card composer-card" aria-label="Create a quick post">
+        <div id="composer-avatar"></div>
+        <form id="quick-composer-form" class="composer-body">
+          <textarea id="quick-caption" class="composer-input" rows="2" maxlength="2200" placeholder="Share a moment, photo, or thought with PulseLoop..."></textarea>
+          <div id="quick-preview" class="composer-preview" style="display:none;">
+            <img id="quick-preview-img" src="" alt="Selected preview">
+            <button type="button" id="quick-remove-img" class="composer-preview-remove" aria-label="Remove image">✕</button>
+          </div>
+          <div class="composer-actions">
+            <div class="composer-tools">
+              <label for="quick-image-input" class="btn btn-soft btn-sm btn-pill" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                Photo
+              </label>
+              <input type="file" id="quick-image-input" accept="image/jpeg,image/png,image/gif,image/webp" class="sr-only">
+              <a href="/create" class="btn btn-ghost btn-sm btn-pill">Full Editor</a>
+            </div>
+            <button type="submit" id="quick-submit-btn" class="btn btn-primary btn-sm btn-pill">Publish</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Real-time New Posts Banner -->
+      <button type="button" id="new-posts-banner" class="new-posts-banner"></button>
+
+      <!-- Posts Feed -->
+      <section id="feed-list" class="feed-list" aria-label="Social feed"></section>
+
+      <!-- Pagination -->
+      <div id="load-more-wrap" class="load-more-wrap" style="display:none;">
+        <button type="button" id="load-more-btn" class="btn btn-secondary btn-pill">Load more posts</button>
+      </div>
+    </main>
+
+    <!-- Desktop Right Rail -->
+    <aside class="right-rail" aria-label="Community sidebar">
+      <div class="card card-padded" id="rail-profile-card"></div>
+
+      <div class="card card-padded">
+        <h2 class="rail-section-title">
+          <span>People to follow</span>
+          <a href="/search">See all</a>
+        </h2>
+        <div id="suggestions-list">
+          <div style="font-size:13px;color:var(--text-muted);">Loading suggestions...</div>
+        </div>
+      </div>
+
+      <div class="card card-padded">
+        <h2 class="rail-section-title"><span>Trending Topics</span></h2>
+        <div class="tags-list">
+          <span class="tag-chip">#CodeAlpha</span>
+          <span class="tag-chip">#FullStack</span>
+          <span class="tag-chip">#WebDev</span>
+          <span class="tag-chip">#Photography</span>
+          <span class="tag-chip">#Design</span>
+          <span class="tag-chip">#CoffeeTime</span>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        PulseLoop · Built for the CodeAlpha Full-Stack Internship<br>
+        Node.js · Express · MongoDB · JWT · Socket.io
+      </div>
+    </aside>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/postCard.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>

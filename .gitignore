@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploaded user files (keep directory structure and default demo assets if desired)
+uploads/*
+!uploads/.gitkeep
+!uploads/avatars/
+uploads/avatars/*
+!uploads/avatars/.gitkeep
+!uploads/avatars/demo-*.png
+!uploads/avatars/demo-*.jpg
+!uploads/avatars/demo-*.jpeg
+!uploads/avatars/demo-*.svg
+!uploads/posts/
+uploads/posts/*
+!uploads/posts/.gitkeep
+!uploads/posts/demo-*.png
+!uploads/posts/demo-*.jpg
+!uploads/posts/demo-*.jpeg
+!uploads/posts/demo-*.svg
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE folders
+.vscode/
+.idea/

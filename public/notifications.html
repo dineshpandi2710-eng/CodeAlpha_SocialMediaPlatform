@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — PulseLoop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell no-rail">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Notifications</h1>
+          <p class="page-subtitle">Real-time likes, comments, and new followers.</p>
+        </div>
+        <button type="button" id="mark-all-read-btn" class="btn btn-soft btn-sm btn-pill">Mark all read</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-notif-tab="all" role="tab">All</button>
+        <button type="button" class="tab-btn" data-notif-tab="like" role="tab">❤️ Likes</button>
+        <button type="button" class="tab-btn" data-notif-tab="comment" role="tab">💬 Comments</button>
+        <button type="button" class="tab-btn" data-notif-tab="follow" role="tab">👤 Follows</button>
+      </div>
+
+      <section id="notif-list" class="notif-list" aria-label="Notifications"></section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/notifications.js"></script>
+</body>
+</html>

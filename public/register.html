@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — PulseLoop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-showcase" aria-hidden="true">
+      <div class="brand" style="color:#fff;position:relative;z-index:2;">
+        <span class="brand-mark" style="background:rgba(255,255,255,0.2);box-shadow:none;">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M22 2 14.5 9.5"/></svg>
+        </span>
+        <span>PulseLoop</span>
+      </div>
+
+      <div class="auth-showcase-content">
+        <h1 class="auth-hero-title">Build your space. Connect globally.</h1>
+        <p class="auth-hero-desc">
+          Join creators, developers, and designers sharing everyday wins, photography, and ideas in real time.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🎨</span>
+            <span>Customizable profiles with bio, location &amp; avatar uploads</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🔍</span>
+            <span>Discover friends &amp; follow creators with one click</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🔔</span>
+            <span>Never miss a like, comment, or new follower alert</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;color:rgba(255,255,255,0.7);position:relative;z-index:2;">
+        CodeAlpha_SocialMediaPlatform · Full-Stack MERN Showcase
+      </div>
+    </section>
+
+    <main class="auth-form-side">
+      <div class="auth-card">
+        <div style="margin-bottom:16px;display:flex;justify-content:center;">
+          <span class="brand">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M22 2 14.5 9.5"/></svg>
+            </span>
+            <span>Pulse<span class="brand-text-gradient">Loop</span></span>
+          </span>
+        </div>
+
+        <h2 class="auth-card-title" style="text-align:center;">Join PulseLoop</h2>
+        <p class="auth-card-sub" style="text-align:center;">Create your free account in seconds</p>
+
+        <div id="auth-error" class="form-error" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="reg-fullname" class="form-label">Full Name</label>
+            <input type="text" id="reg-fullname" class="form-input" placeholder="Priya Sharma" maxlength="60" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-username" class="form-label">Username</label>
+            <input type="text" id="reg-username" class="form-input" placeholder="priya.sharma" maxlength="30" autocomplete="username" required>
+            <span class="form-hint">3–30 characters: lowercase letters, numbers, dots, or underscores.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="priya@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="reg-password" class="form-input" style="padding-right:42px;" placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password" required>
+              <button type="button" class="input-toggle-pw" data-toggle-pw="reg-password" aria-label="Show password">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" id="register-submit" class="btn btn-primary btn-lg btn-block" style="margin-top:6px;">
+            Create Account
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="/login">Log in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

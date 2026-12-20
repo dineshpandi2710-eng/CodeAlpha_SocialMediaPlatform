@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post — PulseLoop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell no-rail">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Create New Post</h1>
+          <p class="page-subtitle">Upload an image, add a caption, and share with your followers.</p>
+        </div>
+        <a href="/" class="btn btn-secondary btn-sm">Back to Feed</a>
+      </div>
+
+      <section class="card card-padded">
+        <div id="create-error" class="form-error" role="alert"></div>
+
+        <form id="create-post-form">
+          <div class="form-group">
+            <label class="form-label">Photo (JPEG, PNG, GIF, WebP — max 5 MB)</label>
+            <input type="file" id="post-image-input" accept="image/jpeg,image/png,image/gif,image/webp" class="sr-only">
+
+            <div id="dropzone" class="dropzone" role="button" tabindex="0">
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p class="dropzone-title">Drag &amp; drop your image here, or click to browse</p>
+              <p class="dropzone-sub">You can also leave this blank for a Threads-style text post.</p>
+            </div>
+
+            <div id="upload-preview-box" class="upload-preview-box" style="display:none;">
+              <img id="upload-preview-img" src="" alt="Preview of post image">
+              <div class="upload-preview-overlay">
+                <button type="button" id="change-img-btn" class="btn btn-secondary btn-sm">Change</button>
+                <button type="button" id="remove-img-btn" class="btn btn-danger-solid btn-sm">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="post-caption" class="form-label">Caption</label>
+            <textarea id="post-caption" class="form-textarea" rows="5" maxlength="2200" placeholder="Write a thoughtful caption... Use #hashtags and @mentions!"></textarea>
+            <div class="char-counter" id="caption-counter">0 / 2200</div>
+          </div>
+
+          <div class="form-group">
+            <label for="post-location" class="form-label">Location (optional)</label>
+            <input type="text" id="post-location" class="form-input" maxlength="80" placeholder="e.g., Bengaluru, India">
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px;">
+            <a href="/" class="btn btn-secondary btn-lg">Cancel</a>
+            <button type="submit" id="publish-btn" class="btn btn-primary btn-lg">Publish Post</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/create.js"></script>
+</body>
+</html>
